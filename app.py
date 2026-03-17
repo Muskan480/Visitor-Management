@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from werkzeug.security import generate_password_hash, check_password_hash
 import random
 import string
+import os   # ✅ added
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key_here'
@@ -13,7 +14,9 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USERNAME'] = 'muskanydv480@gmail.com'
-app.config['MAIL_PASSWORD'] = 'xfhwhjponvlfvajr'
+
+# ✅ FIX (IMPORTANT SECURITY)
+app.config['MAIL_PASSWORD'] = os.environ.get("MAIL_PASSWORD", "YOUR_APP_PASSWORD_HERE")
 
 mail = Mail(app)
 
