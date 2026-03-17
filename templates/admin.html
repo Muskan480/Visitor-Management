@@ -1,0 +1,590 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 animate-fade-in">
+                <div class="page-hero-badge">
+                    <span class="badge-dot"></span>
+                    Admin Panel
+                </div>
+                <h1 class="page-hero-title">
+                    Dashboard
+                    <span class="text-gradient">Overview</span>
+                </h1>
+                <p class="page-hero-subtitle">
+                    Manage all registered users and visit records from one
+                    central place.
+                </p>
+            </div>
+            <div
+                class="col-lg-4 text-lg-end mt-3 mt-lg-0 animate-fade-in-delay"
+            >
+                <a href="/register" class="btn btn-premium">
+                    <i class="fas fa-user-plus"></i>
+                    Add New User
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page Content -->
+<div class="page-content">
+    <div class="container">
+        <!-- ── Stats Row ── -->
+        <div class="row g-4 mb-5">
+            <div class="col-6 col-lg-3 animate-fade-in">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="stat-number">{{ users | length }}</span>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 animate-fade-in-delay">
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <span class="stat-number">{{ visits | length }}</span>
+                    <div class="stat-label">Total Visits</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 animate-fade-in-delay-2">
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <span class="stat-number">
+                        {{ visits | selectattr('status', 'equalto', 'scheduled')
+                        | list | length }}
+                    </span>
+                    <div class="stat-label">Scheduled</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 animate-fade-in-delay-3">
+                <div class="stat-card stat-info">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <span class="stat-number">
+                        {{ visits | selectattr('status', 'equalto', 'completed')
+                        | list | length }}
+                    </span>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Edit User Form (shown when editing) ── -->
+        {% if edit_user %}
+        <div class="card mb-5 animate-fade-in border-warning">
+            <div class="card-header bg-warning text-dark">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="header-icon" style="background: rgba(255, 255, 255, 0.2);">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Edit User</h5>
+                            <p class="mb-0" style="font-size: 0.8rem; opacity: 0.8;">
+                                Editing: {{ edit_user.name }}
+                            </p>
+                        </div>
+                    </div>
+                    <a href="/admin" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/update/{{ edit_user.sno }}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ edit_user.name }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" value="{{ edit_user.email }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" name="phone" class="form-control" value="{{ edit_user.phone or '' }}">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update User
+                        </button>
+                        <a href="/admin" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ── Users Table ── -->
+        <div class="card mb-5 animate-fade-in-delay">
+            <div class="card-header gradient-header">
+                <div
+                    class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+                >
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="header-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Registered Users</h5>
+                            <p
+                                class="mb-0"
+                                style="font-size: 0.8rem; opacity: 0.8"
+                            >
+                                {{ users | length }} user{{ 's' if users |
+                                length != 1 else '' }} in the system
+                            </p>
+                        </div>
+                    </div>
+                    <span
+                        class="badge"
+                        style="
+                            background: rgba(255, 255, 255, 0.2);
+                            color: white;
+                            font-size: 0.8rem;
+                            padding: 6px 14px;
+                        "
+                    >
+                        <i
+                            class="fas fa-circle me-1"
+                            style="
+                                color: #4ade80;
+                                font-size: 0.55rem;
+                                vertical-align: middle;
+                            "
+                        ></i>
+                        Live
+                    </span>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                {% if users %}
+                <div class="table-responsive">
+                    <table class="table-premium table mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px">#</th>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>
+                                    <span
+                                        style="
+                                            color: #adb5bd;
+                                            font-size: 0.8rem;
+                                            font-weight: 600;
+                                        "
+                                    >
+                                        #{{ user.sno }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div
+                                        class="d-flex align-items-center gap-3"
+                                    >
+                                        <div
+                                            class="avatar avatar-sm avatar-circle"
+                                            style="
+                                                background: linear-gradient(
+                                                    135deg,
+                                                    {% if loop.index % 4 == 1
+                                                        %}#667eea,
+                                                    #764ba2 {% elif loop.index %
+                                                        4 == 2 %}#198754,
+                                                    #20c997 {% elif loop.index %
+                                                        4 == 3 %}#f59e0b,
+                                                    #f97316 {% else %}#0dcaf0,
+                                                    #0d6efd{% endif %}
+                                                );
+                                            "
+                                        >
+                                            {{ user.name[0].upper() }}
+                                        </div>
+                                        <div>
+                                            <div
+                                                style="
+                                                    font-weight: 600;
+                                                    font-size: 0.875rem;
+                                                    color: #212529;
+                                                "
+                                            >
+                                                {{ user.name }}
+                                            </div>
+                                            <div
+                                                style="
+                                                    font-size: 0.75rem;
+                                                    color: #adb5bd;
+                                                "
+                                            >
+                                                {{ user.time_ago }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a
+                                        href="mailto:{{ user.email }}"
+                                        style="
+                                            color: #667eea;
+                                            font-size: 0.875rem;
+                                            font-weight: 500;
+                                        "
+                                    >
+                                        {{ user.email }}
+                                    </a>
+                                </td>
+                                <td style="font-size: 0.875rem">
+                                    {% if user.phone %} {{ user.phone }} {% else
+                                    %}
+                                    <span style="color: #dee2e6">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.is_admin %}
+                                    <span
+                                        class="badge"
+                                        style="
+                                            background: linear-gradient(
+                                                135deg,
+                                                #667eea,
+                                                #764ba2
+                                            );
+                                            color: white;
+                                            padding: 5px 10px;
+                                        "
+                                    >
+                                        <i class="fas fa-shield-alt me-1"></i
+                                        >Admin
+                                    </span>
+                                    {% else %}
+                                    <span
+                                        class="badge"
+                                        style="
+                                            background: rgba(
+                                                102,
+                                                126,
+                                                234,
+                                                0.1
+                                            );
+                                            color: #667eea;
+                                            padding: 5px 10px;
+                                        "
+                                    >
+                                        <i class="fas fa-user me-1"></i>User
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td
+                                    style="
+                                        font-size: 0.8rem;
+                                        color: #6c757d;
+                                        white-space: nowrap;
+                                    "
+                                >
+                                    {{ user.created_at.strftime('%b %d, %Y') }}
+                                </td>
+                                <td>
+                                    <div class="action-btn-group">
+                                        <a
+                                            href="/update/{{ user.sno }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                            title="Edit user"
+                                        >
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        {% if not user.is_admin %}
+                                       <form action="/delete/{{ user.sno }}" method="POST" style="display:inline;">
+                                            <button 
+                                                  type="submit" 
+                                                  class="btn btn-sm btn-outline-danger"
+                                                  onclick="return confirm('Delete {{ user.name }}?')"
+                                            >
+                                                  <i class="fas fa-trash"></i>
+                                             </button>
+                                        </form>
+                                        {% else %}
+                                        <button
+                                            class="btn btn-sm btn-outline-secondary"
+                                            disabled
+                                            title="Cannot delete admin"
+                                            style="
+                                                opacity: 0.35;
+                                                cursor: not-allowed;
+                                            "
+                                        >
+                                            <i class="fas fa-lock"></i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5>No users yet</h5>
+                    <p>Once visitors register, they'll appear here.</p>
+                    <a href="/register" class="btn btn-premium">
+                        <i class="fas fa-user-plus"></i>
+                        Add First User
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ── Visits Table ── -->
+        <div class="card animate-fade-in-delay-2">
+            <div class="card-header dark-header" style="padding: 1.1rem 1.5rem">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="header-icon"
+                        style="
+                            background: rgba(255, 255, 255, 0.1);
+                            color: white;
+                            width: 42px;
+                            height: 42px;
+                            border-radius: 10px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.1rem;
+                        "
+                    >
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h5
+                            style="
+                                color: white;
+                                margin-bottom: 0;
+                                font-weight: 700;
+                            "
+                        >
+                            All Visit Bookings
+                        </h5>
+                        <p
+                            style="
+                                color: rgba(255, 255, 255, 0.6);
+                                font-size: 0.8rem;
+                                margin-bottom: 0;
+                            "
+                        >
+                            {{ visits | length }} booking{{ 's' if visits |
+                            length != 1 else '' }} total
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                {% if visits %}
+                <div class="table-responsive">
+                    <table class="table-premium table mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Visitor</th>
+                                <th>Destination</th>
+                                <th>Type</th>
+                                <th>Date & Time</th>
+                                <th>Purpose</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for visit in visits %}
+                            <tr>
+                                <td>
+                                    <span
+                                        style="
+                                            color: #adb5bd;
+                                            font-size: 0.8rem;
+                                            font-weight: 600;
+                                        "
+                                    >
+                                        #{{ visit.sno }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div
+                                        class="d-flex align-items-center gap-2"
+                                    >
+                                        <div
+                                            class="avatar avatar-sm avatar-circle"
+                                            style="
+                                                background: linear-gradient(
+                                                    135deg,
+                                                    {% if visit.visit_type ==
+                                                        'company'
+                                                        %}#667eea,
+                                                    #764ba2 {% elif
+                                                        visit.visit_type ==
+                                                        'office'
+                                                        %}#0dcaf0,
+                                                    #0d6efd {% elif
+                                                        visit.visit_type ==
+                                                        'college'
+                                                        %}#198754,
+                                                    #20c997 {% else %}#6c757d,
+                                                    #495057{% endif %}
+                                                );
+                                                font-size: 0.75rem;
+                                            "
+                                        >
+                                            {{ visit.visitor_name[0].upper() }}
+                                        </div>
+                                        <div>
+                                            <div
+                                                style="
+                                                    font-weight: 600;
+                                                    font-size: 0.875rem;
+                                                    color: #212529;
+                                                "
+                                            >
+                                                {{ visit.visitor_name }}
+                                            </div>
+                                            <div
+                                                style="
+                                                    font-size: 0.75rem;
+                                                    color: #adb5bd;
+                                                "
+                                            >
+                                                {{ visit.visitor_email }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span
+                                        style="
+                                            font-weight: 600;
+                                            font-size: 0.875rem;
+                                        "
+                                    >
+                                        {{ visit.company_name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span
+                                        class="badge"
+                                        style="
+                                            {% if visit.visit_type == 'company' %}
+                                                background: linear-gradient(135deg,#667eea,#764ba2);
+                                            {% elif visit.visit_type == 'office' %}
+                                                background: linear-gradient(135deg,#0dcaf0,#0d6efd);
+                                            {% elif visit.visit_type == 'college' %}
+                                                background: linear-gradient(135deg,#198754,#20c997);
+                                            {% else %}
+                                                background: linear-gradient(135deg,#6c757d,#495057);
+                                            {% endif %}
+                                            color: white; text-transform: capitalize;"
+                                    >
+                                        {% if visit.visit_type == 'company' %}🏢
+                                        {% elif visit.visit_type == 'office'
+                                        %}🏛️ {% elif visit.visit_type ==
+                                        'college' %}🎓 {% else %}📍{% endif %}
+                                        {{ visit.visit_type }}
+                                    </span>
+                                </td>
+                                <td
+                                    style="
+                                        font-size: 0.82rem;
+                                        white-space: nowrap;
+                                    "
+                                >
+                                    <div
+                                        style="font-weight: 600; color: #212529"
+                                    >
+                                        {{ visit.visit_date.strftime('%b %d,
+                                        %Y') }}
+                                    </div>
+                                    <div style="color: #adb5bd">
+                                        {{ visit.visit_time.strftime('%I:%M %p')
+                                        }}
+                                    </div>
+                                </td>
+                                <td
+                                    style="
+                                        font-size: 0.875rem;
+                                        max-width: 180px;
+                                    "
+                                >
+                                    <span
+                                        style="
+                                            display: -webkit-box;
+                                            -webkit-line-clamp: 1;
+                                            -webkit-box-orient: vertical;
+                                            overflow: hidden;
+                                        "
+                                    >
+                                        {{ visit.purpose }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span
+                                        class="visit-status-badge status-{{ visit.status }}"
+                                    >
+                                        <i
+                                            class="fas fa-circle"
+                                            style="
+                                                font-size: 0.45rem;
+                                                vertical-align: middle;
+                                            "
+                                        ></i>
+                                        {{ visit.status.title() }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h5>No visits booked yet</h5>
+                    <p>
+                        Once users start booking, all visits will appear here.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
