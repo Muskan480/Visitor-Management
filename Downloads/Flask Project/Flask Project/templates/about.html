@@ -1,0 +1,489 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="container">
+        <div class="animate-fade-in">
+            <div class="page-hero-badge">
+                <span class="badge-dot"></span>
+                About Us
+            </div>
+            <h1 class="page-hero-title">
+                Built for
+                <span class="text-gradient">Modern Organizations</span>
+            </h1>
+            <p class="page-hero-subtitle">
+                A powerful visitor management platform crafted with Flask,
+                SQLite, and Bootstrap — designed to streamline every visit from
+                booking to feedback.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="page-content">
+    <div class="container">
+        <!-- Mission Statement -->
+        <div class="row justify-content-center mb-5 animate-fade-in">
+            <div class="col-lg-8 text-center">
+                <div class="section-badge">Our Mission</div>
+                <h2 class="mb-3" style="font-size: 2rem; font-weight: 800">
+                    Transforming how organizations
+                    <span class="text-gradient">welcome their visitors</span>
+                </h2>
+                <p
+                    class="text-muted"
+                    style="font-size: 1.05rem; line-height: 1.8"
+                >
+                    VisitorPro was built to replace paper sign-in sheets and
+                    scattered spreadsheets with a seamless digital experience —
+                    giving both hosts and visitors the professional first
+                    impression they deserve.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 animate-fade-in">
+                <div class="about-feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Smart Scheduling
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        Book visits for companies, offices, and colleges with
+                        precision. Choose your date, time, visit type, and
+                        purpose — all in one flow.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate-fade-in-delay">
+                <div class="about-feature-card">
+                    <div
+                        class="feature-icon-box"
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #198754,
+                                #20c997
+                            );
+                        "
+                    >
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Email Notifications
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        Automatic confirmation emails sent to visitors on
+                        registration and booking — keeping everyone informed
+                        without lifting a finger.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate-fade-in-delay-2">
+                <div class="about-feature-card">
+                    <div
+                        class="feature-icon-box"
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #0dcaf0,
+                                #0d6efd
+                            );
+                        "
+                    >
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Role-Based Access
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        Separate experiences for regular users and
+                        administrators — with secure password hashing and
+                        session-based authentication throughout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate-fade-in-delay">
+                <div class="about-feature-card">
+                    <div
+                        class="feature-icon-box"
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #f59e0b,
+                                #f97316
+                            );
+                        "
+                    >
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Visit Feedback
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        After a visit is completed, users can leave a 1–5 star
+                        rating with comments — helping organizations
+                        continuously improve the experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate-fade-in-delay-2">
+                <div class="about-feature-card">
+                    <div
+                        class="feature-icon-box"
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #dc3545,
+                                #c2185b
+                            );
+                        "
+                    >
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Admin Dashboard
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        Admins get a bird's-eye view of all users and visits,
+                        with the ability to edit or remove records — keeping the
+                        system clean and accurate.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate-fade-in-delay-3">
+                <div class="about-feature-card">
+                    <div
+                        class="feature-icon-box"
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #6c757d,
+                                #495057
+                            );
+                        "
+                    >
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h5 class="mb-2" style="font-weight: 700">
+                        Lightweight & Fast
+                    </h5>
+                    <p
+                        class="text-muted mb-0"
+                        style="font-size: 0.9rem; line-height: 1.7"
+                    >
+                        Built on SQLite with Flask-SQLAlchemy — zero
+                        configuration needed. Runs locally or deploys instantly
+                        to any Python-capable server.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="row justify-content-center mb-5 animate-fade-in-delay">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header gradient-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0" style="font-weight: 700">
+                                    Tech Stack
+                                </h5>
+                                <p
+                                    class="mb-0"
+                                    style="font-size: 0.8rem; opacity: 0.8"
+                                >
+                                    The tools powering VisitorPro
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div
+                                    class="text-center p-3"
+                                    style="
+                                        border: 2px solid
+                                            rgba(102, 126, 234, 0.15);
+                                        border-radius: 14px;
+                                        transition: all 0.3s ease;
+                                    "
+                                    onmouseover="
+                                        this.style.borderColor = '#667eea';
+                                        this.style.background =
+                                            'rgba(102,126,234,0.05)';
+                                    "
+                                    onmouseout="
+                                        this.style.borderColor =
+                                            'rgba(102,126,234,0.15)';
+                                        this.style.background = 'transparent';
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 2rem;
+                                            margin-bottom: 8px;
+                                        "
+                                    >
+                                        🐍
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.9rem;
+                                            font-weight: 700;
+                                        "
+                                    >
+                                        Python
+                                    </div>
+                                    <div
+                                        class="text-muted"
+                                        style="font-size: 0.75rem"
+                                    >
+                                        3.x
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div
+                                    class="text-center p-3"
+                                    style="
+                                        border: 2px solid
+                                            rgba(102, 126, 234, 0.15);
+                                        border-radius: 14px;
+                                        transition: all 0.3s ease;
+                                    "
+                                    onmouseover="
+                                        this.style.borderColor = '#667eea';
+                                        this.style.background =
+                                            'rgba(102,126,234,0.05)';
+                                    "
+                                    onmouseout="
+                                        this.style.borderColor =
+                                            'rgba(102,126,234,0.15)';
+                                        this.style.background = 'transparent';
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 2rem;
+                                            margin-bottom: 8px;
+                                        "
+                                    >
+                                        ⚗️
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.9rem;
+                                            font-weight: 700;
+                                        "
+                                    >
+                                        Flask
+                                    </div>
+                                    <div
+                                        class="text-muted"
+                                        style="font-size: 0.75rem"
+                                    >
+                                        3.1
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div
+                                    class="text-center p-3"
+                                    style="
+                                        border: 2px solid
+                                            rgba(102, 126, 234, 0.15);
+                                        border-radius: 14px;
+                                        transition: all 0.3s ease;
+                                    "
+                                    onmouseover="
+                                        this.style.borderColor = '#667eea';
+                                        this.style.background =
+                                            'rgba(102,126,234,0.05)';
+                                    "
+                                    onmouseout="
+                                        this.style.borderColor =
+                                            'rgba(102,126,234,0.15)';
+                                        this.style.background = 'transparent';
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 2rem;
+                                            margin-bottom: 8px;
+                                        "
+                                    >
+                                        🗄️
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.9rem;
+                                            font-weight: 700;
+                                        "
+                                    >
+                                        SQLite
+                                    </div>
+                                    <div
+                                        class="text-muted"
+                                        style="font-size: 0.75rem"
+                                    >
+                                        SQLAlchemy ORM
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div
+                                    class="text-center p-3"
+                                    style="
+                                        border: 2px solid
+                                            rgba(102, 126, 234, 0.15);
+                                        border-radius: 14px;
+                                        transition: all 0.3s ease;
+                                    "
+                                    onmouseover="
+                                        this.style.borderColor = '#667eea';
+                                        this.style.background =
+                                            'rgba(102,126,234,0.05)';
+                                    "
+                                    onmouseout="
+                                        this.style.borderColor =
+                                            'rgba(102,126,234,0.15)';
+                                        this.style.background = 'transparent';
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 2rem;
+                                            margin-bottom: 8px;
+                                        "
+                                    >
+                                        🅱️
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.9rem;
+                                            font-weight: 700;
+                                        "
+                                    >
+                                        Bootstrap
+                                    </div>
+                                    <div
+                                        class="text-muted"
+                                        style="font-size: 0.75rem"
+                                    >
+                                        5.3
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="row justify-content-center animate-fade-in-delay-2">
+            <div class="col-lg-8">
+                <div
+                    class="text-center p-5"
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            #1a1a2e,
+                            #16213e,
+                            #0f3460
+                        );
+                        border-radius: 24px;
+                        position: relative;
+                        overflow: hidden;
+                    "
+                >
+                    <div
+                        style="
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            bottom: 0;
+                            background: url(&quot;data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%23ffffff%22 fill-opacity=%220.03%22 d=%22M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z%22></path></svg>&quot;)
+                                no-repeat bottom;
+                            background-size: cover;
+                            pointer-events: none;
+                        "
+                    ></div>
+                    <div style="position: relative; z-index: 1">
+                        <div class="page-hero-badge d-inline-flex mb-3">
+                            <span class="badge-dot"></span>
+                            Ready to Start?
+                        </div>
+                        <h3 class="text-white mb-3" style="font-weight: 800">
+                            Experience it yourself
+                        </h3>
+                        <p
+                            style="
+                                color: rgba(255, 255, 255, 0.65);
+                                font-size: 0.95rem;
+                                margin-bottom: 1.75rem;
+                            "
+                        >
+                            Register a free account and book your first visit in
+                            under two minutes.
+                        </p>
+                        <div
+                            class="d-flex gap-3 justify-content-center flex-wrap"
+                        >
+                            {% if session.user_id %}
+                            <a href="/book_visit" class="btn btn-premium">
+                                <i class="fas fa-calendar-plus"></i> Book a
+                                Visit
+                            </a>
+                            <a href="/profile" class="btn btn-outline-light">
+                                <i class="fas fa-user"></i> My Profile
+                            </a>
+                            {% else %}
+                            <a href="/register" class="btn btn-premium">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </a>
+                            <a href="/login" class="btn btn-outline-light">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

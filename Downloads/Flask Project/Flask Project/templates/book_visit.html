@@ -1,0 +1,377 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container">
+        <div class="animate-fade-in">
+            <div class="page-hero-badge">
+                <span class="badge-dot"></span>
+                New Booking
+            </div>
+            <h1 class="page-hero-title">
+                Book a <span class="text-gradient">Visit</span>
+            </h1>
+            <p class="page-hero-subtitle">
+                Schedule your upcoming visit to a company, office, or college —
+                confirmation will be sent to the visitor's email automatically.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Page Content -->
+<div class="page-content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 animate-fade-in-delay">
+                <div class="card">
+                    <!-- Card Header -->
+                    <div class="card-header gradient-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon">
+                                <i class="fas fa-calendar-plus"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Visit Details</h5>
+                                <p
+                                    class="mb-0"
+                                    style="font-size: 0.8rem; opacity: 0.85"
+                                >
+                                    Fill in all required fields to schedule your
+                                    visit
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+                        <form method="POST" autocomplete="off">
+                            <!-- Section: Visitor Info -->
+                            <div class="mb-4">
+                                <div
+                                    class="d-flex align-items-center gap-2 mb-3"
+                                >
+                                    <div
+                                        style="
+                                            width: 28px;
+                                            height: 28px;
+                                            border-radius: 8px;
+                                            background: var(--gradient-primary);
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            font-size: 0.75rem;
+                                            color: white;
+                                            flex-shrink: 0;
+                                        "
+                                    >
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h6
+                                        class="mb-0 fw-700"
+                                        style="
+                                            color: #495057;
+                                            font-size: 0.85rem;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.5px;
+                                        "
+                                    >
+                                        Visitor Information
+                                    </h6>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visitor_name"
+                                            class="form-label"
+                                        >
+                                            Visitor Name
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="visitor_name"
+                                                name="visitor_name"
+                                                placeholder="Full name of visitor"
+                                                required
+                                                autofocus
+                                            />
+                                            <i
+                                                class="fas fa-id-card input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visitor_email"
+                                            class="form-label"
+                                        >
+                                            Visitor Email
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="visitor_email"
+                                                name="visitor_email"
+                                                placeholder="visitor@example.com"
+                                                required
+                                            />
+                                            <i
+                                                class="fas fa-envelope input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visitor_phone"
+                                            class="form-label"
+                                        >
+                                            Phone Number
+                                            <span
+                                                class="text-muted fw-normal ms-1"
+                                                style="
+                                                    text-transform: none;
+                                                    letter-spacing: 0;
+                                                "
+                                                >(optional)</span
+                                            >
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="tel"
+                                                class="form-control"
+                                                id="visitor_phone"
+                                                name="visitor_phone"
+                                                placeholder="+1 (555) 000-0000"
+                                            />
+                                            <i
+                                                class="fas fa-mobile-alt input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label
+                                            for="company_name"
+                                            class="form-label"
+                                        >
+                                            Company / Place Name
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="company_name"
+                                                name="company_name"
+                                                placeholder="e.g. Acme Corp, City Hall"
+                                                required
+                                            />
+                                            <i
+                                                class="fas fa-building input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="divider-gradient" />
+
+                            <!-- Section: Visit Details -->
+                            <div class="mb-4">
+                                <div
+                                    class="d-flex align-items-center gap-2 mb-3"
+                                >
+                                    <div
+                                        style="
+                                            width: 28px;
+                                            height: 28px;
+                                            border-radius: 8px;
+                                            background: linear-gradient(
+                                                135deg,
+                                                #198754,
+                                                #20c997
+                                            );
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            font-size: 0.75rem;
+                                            color: white;
+                                            flex-shrink: 0;
+                                        "
+                                    >
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <h6
+                                        class="mb-0 fw-700"
+                                        style="
+                                            color: #495057;
+                                            font-size: 0.85rem;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.5px;
+                                        "
+                                    >
+                                        Schedule & Type
+                                    </h6>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visit_type"
+                                            class="form-label"
+                                        >
+                                            Visit Type
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <select
+                                                class="form-select"
+                                                id="visit_type"
+                                                name="visit_type"
+                                                required
+                                            >
+                                                <option
+                                                    value=""
+                                                    disabled
+                                                    selected
+                                                >
+                                                    Select visit type…
+                                                </option>
+                                                <option value="company">
+                                                    🏢 Company
+                                                </option>
+                                                <option value="office">
+                                                    🏛️ Office
+                                                </option>
+                                                <option value="college">
+                                                    🎓 College
+                                                </option>
+                                                <option value="other">
+                                                    📍 Other
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="purpose" class="form-label">
+                                            Purpose of Visit
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="purpose"
+                                                name="purpose"
+                                                placeholder="e.g. Business meeting, Interview"
+                                                required
+                                            />
+                                            <i
+                                                class="fas fa-briefcase input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visit_date"
+                                            class="form-label"
+                                        >
+                                            Visit Date
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="date"
+                                                class="form-control"
+                                                id="visit_date"
+                                                name="visit_date"
+                                                required
+                                            />
+                                            <i
+                                                class="fas fa-calendar-day input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label
+                                            for="visit_time"
+                                            class="form-label"
+                                        >
+                                            Visit Time
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-icon-wrapper">
+                                            <input
+                                                type="time"
+                                                class="form-control"
+                                                id="visit_time"
+                                                name="visit_time"
+                                                required
+                                            />
+                                            <i
+                                                class="fas fa-clock input-icon"
+                                            ></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Info notice -->
+                            <div
+                                class="alert alert-info mb-4"
+                                style="font-size: 0.875rem"
+                            >
+                                <i
+                                    class="fas fa-paper-plane"
+                                    style="color: #667eea"
+                                ></i>
+                                A confirmation email will be sent to the
+                                visitor's email address automatically after
+                                booking.
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-flex gap-3 flex-wrap">
+                                <button
+                                    type="submit"
+                                    class="btn btn-premium btn-lg flex-grow-1"
+                                >
+                                    <i class="fas fa-calendar-check"></i>
+                                    Confirm Booking
+                                </button>
+                                <a
+                                    href="/"
+                                    class="btn btn-outline-secondary btn-lg"
+                                >
+                                    <i class="fas fa-times"></i>
+                                    Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set minimum date to today
+    document.getElementById("visit_date").min = new Date()
+        .toISOString()
+        .split("T")[0];
+</script>
+
+{% endblock %}

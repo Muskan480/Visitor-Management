@@ -1,0 +1,1172 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-particles"></div>
+    <div class="container-fluid">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <div class="hero-badge mb-4">
+                        <span class="badge-text"
+                            >✨ Premium Visit Management</span
+                        >
+                    </div>
+                    <h1 class="hero-title mb-4">
+                        <span
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #a78bfa 0%,
+                                    #60a5fa 100%
+                                );
+                                -webkit-background-clip: text;
+                                -webkit-text-fill-color: transparent;
+                                background-clip: text;
+                            "
+                            >Elevate Your</span
+                        >
+                        <span class="text-gradient">Visitor Experience</span>
+                    </h1>
+                    <p class="hero-subtitle mb-5">
+                        Transform your visitor management with our sophisticated
+                        digital platform. Designed for modern enterprises that
+                        value efficiency, security, and exceptional first
+                        impressions.
+                    </p>
+                    <div class="hero-stats mb-5">
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Visits Managed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">99.9%</div>
+                            <div class="stat-label">Uptime</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Premium Support</div>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="/book_visit" class="btn btn-hero btn-primary">
+                            <span>Book Now</span>
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="floating-dashboard">
+                        <div class="dashboard-header">
+                            <div
+                                class="d-flex justify-content-between align-items-center"
+                            >
+                                <h6 class="dashboard-title">
+                                    Today's Schedule
+                                </h6>
+                                <div class="live-indicator">
+                                    <span class="live-dot"></span>
+                                    <span>Live</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="visit-item">
+                                <div class="visit-avatar bg-success">SJ</div>
+                                <div class="visit-details">
+                                    <div class="visit-name">Sarah Johnson</div>
+                                    <div class="visit-company">
+                                        TechCorp Inc.
+                                    </div>
+                                </div>
+                                <div class="visit-time">
+                                    <div class="time">10:00 AM</div>
+                                    <div class="status confirmed">
+                                        Confirmed
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visit-item">
+                                <div class="visit-avatar bg-warning">MC</div>
+                                <div class="visit-details">
+                                    <div class="visit-name">Michael Chen</div>
+                                    <div class="visit-company">
+                                        State University
+                                    </div>
+                                </div>
+                                <div class="visit-time">
+                                    <div class="time">2:30 PM</div>
+                                    <div class="status pending">Pending</div>
+                                </div>
+                            </div>
+                            <div class="visit-item">
+                                <div class="visit-avatar bg-primary">ED</div>
+                                <div class="visit-details">
+                                    <div class="visit-name">Emma Davis</div>
+                                    <div class="visit-company">City Hall</div>
+                                </div>
+                                <div class="visit-time">
+                                    <div class="time">4:00 PM</div>
+                                    <div class="status scheduled">
+                                        Scheduled
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Features Section -->
+<section class="premium-features py-6">
+    <div class="container-fluid">
+        <div class="text-center mb-5">
+            <div class="section-badge mb-3">
+                <span>POWERFUL CAPABILITIES</span>
+            </div>
+            <h2 class="section-title mb-3">
+                Enterprise-Grade Features
+                <br />
+                <span class="text-gradient">for Modern Organizations</span>
+            </h2>
+            <p class="section-subtitle">
+                Comprehensive tools designed to streamline your visitor
+                management workflow
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="premium-feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <h4 class="feature-title">Intelligent Scheduling</h4>
+                    <p class="feature-description">
+                        Advanced calendar management with AI-powered conflict
+                        detection, real-time availability synchronization, and
+                        automated scheduling optimization.
+                    </p>
+                    <div class="feature-features">
+                        <span class="feature-tag">Smart Calendar</span>
+                        <span class="feature-tag">Conflict Detection</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="premium-feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <h4 class="feature-title">Enterprise Security</h4>
+                    <p class="feature-description">
+                        Bank-level encryption, multi-factor authentication, and
+                        comprehensive audit trails ensuring complete data
+                        protection and regulatory compliance.
+                    </p>
+                    <div class="feature-features">
+                        <span class="feature-tag">256-bit Encryption</span>
+                        <span class="feature-tag">GDPR Compliant</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="premium-feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <h4 class="feature-title">Advanced Analytics</h4>
+                    <p class="feature-description">
+                        Real-time dashboards with predictive insights, visitor
+                        flow optimization, and comprehensive reporting for
+                        data-driven decision making.
+                    </p>
+                    <div class="feature-features">
+                        <span class="feature-tag">Real-time Data</span>
+                        <span class="feature-tag">Predictive Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works py-6">
+    <div class="container-fluid">
+        <div class="text-center mb-5">
+            <div class="section-badge mb-3">
+                <span>GETTING STARTED</span>
+            </div>
+            <h2 class="section-title mb-3">
+                Seamless Onboarding
+                <br />
+                <span class="text-gradient">in Three Simple Steps</span>
+            </h2>
+            <p class="section-subtitle">
+                From signup to managing visits in minutes, not hours
+            </p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <div class="process-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h4 class="process-title">Create Account</h4>
+                    <p class="process-description">
+                        Sign up in seconds with enterprise-grade security and
+                        instant verification
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <div class="process-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h4 class="process-title">Configure & Book</h4>
+                    <p class="process-description">
+                        Customize your workflow and start booking visits with
+                        intelligent scheduling
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <div class="process-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h4 class="process-title">Manage & Scale</h4>
+                    <p class="process-description">
+                        Monitor visits, analyze insights, and scale your visitor
+                        operations
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Testimonials Section -->
+<section class="premium-testimonials py-6 bg-light">
+    <div class="container-fluid">
+        <div class="text-center mb-5">
+            <div class="section-badge mb-3">
+                <span>CLIENT SUCCESS STORIES</span>
+            </div>
+            <h2 class="section-title mb-3">
+                Trusted by Industry
+                <br />
+                <span class="text-gradient">Leaders Worldwide</span>
+            </h2>
+            <p class="section-subtitle">
+                Hear from organizations that transformed their visitor
+                experience
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="company-logo">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <blockquote class="testimonial-content">
+                        "This platform has revolutionized our visitor management
+                        process. The intuitive interface and powerful features
+                        have saved us countless hours while enhancing security."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <div class="author-name">Jonathan Davis</div>
+                            <div class="author-title">Operations Director</div>
+                            <div class="author-company">
+                                Fortune 500 Tech Corp
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="company-logo">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <blockquote class="testimonial-content">
+                        "The automated notifications and professional interface
+                        have made our campus visits incredibly organized. Our
+                        visitors love the seamless experience."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <div class="author-name">Dr. Sarah Mitchell</div>
+                            <div class="author-title">Campus Administrator</div>
+                            <div class="author-company">State University</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="company-logo">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <blockquote class="testimonial-content">
+                        "Outstanding platform with exceptional analytics
+                        capabilities. The insights we gain help optimize our
+                        entire visitor workflow. Highly recommended!"
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RC</div>
+                        <div class="author-info">
+                            <div class="author-name">Robert Chen</div>
+                            <div class="author-title">CEO & Founder</div>
+                            <div class="author-company">Innovation Labs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium CTA Section -->
+<section class="premium-cta py-7">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="cta-container">
+                    <div class="cta-content text-center">
+                        <div class="cta-badge mb-4">
+                            <span>READY TO TRANSFORM?</span>
+                        </div>
+                        <h2 class="cta-title mb-4">
+                            Book Your Visit Today
+                            <br />
+                            <span class="text-gradient"
+                                >Experience Premium Service</span
+                            >
+                        </h2>
+                        <p class="cta-subtitle mb-5">
+                            Join thousands of organizations that have already
+                            elevated their visitor experience. Get instant
+                            access to all premium features for 14 days.
+                        </p>
+                        <div class="cta-actions">
+                            <a
+                                href="/book_visit"
+                                class="btn btn-cta btn-primary"
+                            >
+                                <i class="fas fa-calendar-plus me-2"></i>
+                                Book Now
+                            </a>
+                        </div>
+                        <div class="cta-features mt-4">
+                            <div class="feature-item">
+                                <i
+                                    class="fas fa-check-circle text-success me-2"
+                                ></i>
+                                <span>14-day free trial</span>
+                            </div>
+                            <div class="feature-item">
+                                <i
+                                    class="fas fa-check-circle text-success me-2"
+                                ></i>
+                                <span>No setup fees</span>
+                            </div>
+                            <div class="feature-item">
+                                <i
+                                    class="fas fa-check-circle text-success me-2"
+                                ></i>
+                                <span>Cancel anytime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Import Premium Font */
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+    /* Premium Hero Section */
+    .hero-section {
+        background: linear-gradient(
+            135deg,
+            #6b46c1 0%,
+            #9333ea 50%,
+            #a855f7 100%
+        );
+        color: white;
+        position: relative;
+        overflow: hidden;
+        font-family: "Inter", sans-serif;
+    }
+
+    .hero-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.03" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>')
+            no-repeat bottom;
+        background-size: cover;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        font-family: "Inter", sans-serif;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 400;
+        max-width: 500px;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #667eea;
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-hero {
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .btn-hero.btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: transparent;
+        color: white;
+    }
+
+    .btn-hero.btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-hero.btn-outline {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+
+    .btn-hero.btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+    .floating-dashboard {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        padding: 0;
+        max-width: 420px;
+        width: 100%;
+        animation: float 6s ease-in-out infinite;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dashboard-header {
+        padding: 24px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 20px 20px 0 0;
+    }
+
+    .dashboard-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #212529;
+        margin: 0;
+    }
+
+    .live-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #198754;
+    }
+
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        background: #198754;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    .dashboard-content {
+        padding: 24px;
+    }
+
+    .visit-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .visit-item:last-child {
+        border-bottom: none;
+    }
+
+    .visit-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1rem;
+        color: white;
+    }
+
+    .visit-details {
+        flex: 1;
+    }
+
+    .visit-name {
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 4px;
+    }
+
+    .visit-company {
+        font-size: 0.875rem;
+        color: #6c757d;
+    }
+
+    .visit-time {
+        text-align: right;
+    }
+
+    .time {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-bottom: 4px;
+    }
+
+    .status {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 4px 8px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status.confirmed {
+        background: rgba(25, 135, 84, 0.1);
+        color: #198754;
+    }
+
+    .status.pending {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+
+    .status.scheduled {
+        background: rgba(13, 110, 253, 0.1);
+        color: #0d6efd;
+    }
+
+    /* Premium Features Section */
+    .premium-features {
+        background: #ffffff;
+        padding: 80px 0;
+    }
+
+    .section-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        color: #212529;
+    }
+
+    .section-subtitle {
+        font-size: 1.125rem;
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .premium-feature {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        height: 100%;
+    }
+
+    .premium-feature:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        border-color: #667eea;
+    }
+
+    .feature-icon-wrapper {
+        margin-bottom: 24px;
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 2rem;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+
+    .premium-feature:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .feature-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 16px;
+    }
+
+    .feature-description {
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+
+    .feature-features {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .feature-tag {
+        padding: 4px 12px;
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    /* How It Works Section */
+    .how-it-works {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 80px 0;
+    }
+
+    .process-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .process-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .process-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .process-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #667eea;
+        margin-bottom: 16px;
+        opacity: 0.2;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .process-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .process-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 12px;
+    }
+
+    .process-description {
+        color: #6c757d;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    /* Premium Testimonials Section */
+    .premium-testimonials {
+        background: #ffffff;
+        padding: 80px 0;
+    }
+
+    .testimonial-card {
+        background: white;
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        height: 100%;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .testimonial-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .company-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    .rating {
+        color: #ffc107;
+        font-size: 0.875rem;
+    }
+
+    .testimonial-content {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #495057;
+        margin-bottom: 24px;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .author-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 1.125rem;
+    }
+
+    .author-info {
+        flex: 1;
+    }
+
+    .author-name {
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 4px;
+    }
+
+    .author-title {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-bottom: 2px;
+    }
+
+    .author-company {
+        font-size: 0.875rem;
+        color: #667eea;
+        font-weight: 500;
+    }
+
+    /* Premium CTA Section */
+    .premium-cta {
+        background: linear-gradient(
+            135deg,
+            #1a1a2e 0%,
+            #16213e 50%,
+            #0f3460 100%
+        );
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .premium-cta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.02" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>')
+            no-repeat bottom;
+        background-size: cover;
+    }
+
+    .cta-container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        padding: 60px 40px;
+        text-align: center;
+    }
+
+    .cta-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .cta-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .cta-subtitle {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+    }
+
+    .cta-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+    }
+
+    .btn-cta {
+        padding: 16px 32px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .btn-cta.btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: transparent;
+        color: white;
+    }
+
+    .btn-cta.btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-cta.btn-outline {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+
+    .btn-cta.btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+    }
+
+    .cta-features {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.875rem;
+    }
+
+    /* Animations */
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hero-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-hero {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+        }
+
+        .cta-container {
+            padding: 40px 20px;
+        }
+
+        .floating-dashboard {
+            margin-top: 40px;
+            max-width: 100%;
+        }
+
+        .premium-feature,
+        .process-card,
+        .testimonial-card {
+            margin-bottom: 24px;
+        }
+    }
+
+    /* Spacing Utilities */
+    .py-6 {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+    .py-7 {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+</style>
+
+{% endblock %}

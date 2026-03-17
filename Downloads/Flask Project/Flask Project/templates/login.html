@@ -1,0 +1,135 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-6">
+                <div class="page-hero-badge animate-fade-in">
+                    <span class="badge-dot"></span>
+                    Secure Access
+                </div>
+                <h1 class="page-hero-title animate-fade-in-delay">
+                    Welcome <span class="text-gradient">Back</span>
+                </h1>
+                <p class="page-hero-subtitle animate-fade-in-delay-2 mx-auto">
+                    Sign in to manage your visits and access your personalized
+                    dashboard.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4 animate-fade-in-delay">
+                <div class="card">
+                    <!-- Card Header -->
+                    <div class="card-header gradient-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon">
+                                <i class="fas fa-sign-in-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Sign In</h5>
+                                <p
+                                    class="mb-0"
+                                    style="font-size: 0.8rem; opacity: 0.85"
+                                >
+                                    Enter your credentials below
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+                        <form method="post" autocomplete="on">
+                            <!-- Email -->
+                            <div class="mb-4">
+                                <label for="email" class="form-label"
+                                    >Email Address</label
+                                >
+                                <div class="input-icon-wrapper">
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        required
+                                        autocomplete="email"
+                                    />
+                                    <i class="fas fa-envelope input-icon"></i>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+                                <label for="password" class="form-label"
+                                    >Password</label
+                                >
+                                <div class="input-icon-wrapper">
+                                    <input
+                                        type="password"
+                                        class="form-control"
+                                        id="password"
+                                        name="password"
+                                        placeholder="Enter your password"
+                                        required
+                                        autocomplete="current-password"
+                                    />
+                                    <i class="fas fa-lock input-icon"></i>
+                                </div>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="d-grid mb-3">
+                                <button
+                                    type="submit"
+                                    class="btn btn-premium btn-lg"
+                                >
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Sign In
+                                </button>
+                            </div>
+                        </form>
+
+                        <hr class="divider-gradient" />
+
+                        <p
+                            class="text-center mb-0"
+                            style="font-size: 0.875rem; color: #6c757d"
+                        >
+                            Don't have an account?
+                            <a
+                                href="/register"
+                                style="color: #667eea; font-weight: 600"
+                            >
+                                Create one free
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Back to home -->
+                <div class="text-center mt-4">
+                    <a
+                        href="/"
+                        style="
+                            color: rgba(102, 126, 234, 0.8);
+                            font-size: 0.875rem;
+                            font-weight: 500;
+                        "
+                    >
+                        <i class="fas fa-arrow-left me-1"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

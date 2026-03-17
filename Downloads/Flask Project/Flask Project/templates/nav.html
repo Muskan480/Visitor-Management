@@ -1,0 +1,114 @@
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <div class="brand-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <span class="brand-text">VisitorPro</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMain"
+            aria-controls="navbarMain"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/' %}active{% endif %}"
+                        href="/"
+                    >
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/about' %}active{% endif %}"
+                        href="/about"
+                    >
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+
+                {% if session.user_id %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/profile' %}active{% endif %}"
+                        href="/profile"
+                    >
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/book_visit' %}active{% endif %}"
+                        href="/book_visit"
+                    >
+                        <i class="fas fa-plus-circle"></i> Book Visit
+                    </a>
+                </li>
+
+                {% if session.is_admin %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/admin' %}active{% endif %}"
+                        href="/admin"
+                    >
+                        <i class="fas fa-shield-alt"></i> Admin
+                    </a>
+                </li>
+                {% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+
+                {% else %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/register' %}active{% endif %}"
+                        href="/register"
+                    >
+                        <i class="fas fa-user-plus"></i> Register
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link {% if request.path == '/login' %}active{% endif %}"
+                        href="/login"
+                    >
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex align-items-center gap-3">
+                {% if session.user_id %}
+                <div class="nav-user-pill">
+                    <span class="nav-user-dot"></span>
+                    <span>{{ session.user_name }}</span>
+                </div>
+                {% else %}
+                <a href="/register" class="btn btn-nav-cta">
+                    <i class="fas fa-rocket"></i>
+                    Get Started
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,540 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Page Hero -->
+<div class="page-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 animate-fade-in">
+                <div class="page-hero-badge">
+                    <span class="badge-dot"></span>
+                    My Account
+                </div>
+                <h1 class="page-hero-title">
+                    Welcome back,
+                    <span class="text-gradient"
+                        >{{ user.name.split()[0] }}</span
+                    >
+                </h1>
+                <p class="page-hero-subtitle">
+                    Manage your booked visits, leave feedback, and keep your
+                    visit history all in one place.
+                </p>
+            </div>
+            <div
+                class="col-lg-4 text-lg-end animate-fade-in-delay d-none d-lg-block"
+            >
+                <a href="/book_visit" class="btn btn-premium">
+                    <i class="fas fa-calendar-plus"></i>
+                    Book New Visit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page Content -->
+<div class="page-content">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Left Column: Profile Card -->
+            <div class="col-lg-3 col-md-4 animate-fade-in">
+                <div class="profile-card">
+                    <!-- Gradient top -->
+                    <div class="profile-card-top">
+                        <div class="profile-pattern"></div>
+                        <div class="profile-avatar-wrap">
+                            <div class="avatar avatar-xl avatar-circle">
+                                {{ user.name[0].upper() }}
+                            </div>
+                        </div>
+                        <div class="profile-name">{{ user.name }}</div>
+                        <div class="profile-email">{{ user.email }}</div>
+                    </div>
+
+                    <!-- Profile meta -->
+                    <div class="profile-card-body">
+                        {% if user.phone %}
+                        <div class="profile-meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <span>{{ user.phone }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="profile-meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <span
+                                >Member since {{ user.created_at.strftime('%b
+                                %Y') }}</span
+                            >
+                        </div>
+
+                        <div class="profile-meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <span
+                                >{{ visits|length }} visit{{ 's' if
+                                visits|length != 1 else '' }} booked</span
+                            >
+                        </div>
+
+                        {% if user.is_admin %}
+                        <div class="profile-meta-item">
+                            <div
+                                class="meta-icon"
+                                style="
+                                    background: linear-gradient(
+                                        135deg,
+                                        rgba(245, 158, 11, 0.15),
+                                        rgba(249, 115, 22, 0.15)
+                                    );
+                                    color: #f59e0b;
+                                "
+                            >
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span style="color: #f59e0b; font-weight: 600"
+                                >Administrator</span
+                            >
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Stat row -->
+                    <div class="px-3 pb-4">
+                        <div class="row g-2 text-center">
+                            <div class="col-4">
+                                <div
+                                    style="
+                                        background: linear-gradient(
+                                            135deg,
+                                            rgba(102, 126, 234, 0.08),
+                                            rgba(118, 75, 162, 0.08)
+                                        );
+                                        border-radius: 12px;
+                                        padding: 10px 6px;
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 1.3rem;
+                                            font-weight: 800;
+                                            color: #667eea;
+                                            line-height: 1;
+                                        "
+                                    >
+                                        {{
+                                        visits|selectattr('status','equalto','scheduled')|list|length
+                                        }}
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.65rem;
+                                            font-weight: 600;
+                                            color: #adb5bd;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.3px;
+                                            margin-top: 3px;
+                                        "
+                                    >
+                                        Upcoming
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div
+                                    style="
+                                        background: linear-gradient(
+                                            135deg,
+                                            rgba(25, 135, 84, 0.08),
+                                            rgba(32, 201, 151, 0.08)
+                                        );
+                                        border-radius: 12px;
+                                        padding: 10px 6px;
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 1.3rem;
+                                            font-weight: 800;
+                                            color: #198754;
+                                            line-height: 1;
+                                        "
+                                    >
+                                        {{
+                                        visits|selectattr('status','equalto','completed')|list|length
+                                        }}
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.65rem;
+                                            font-weight: 600;
+                                            color: #adb5bd;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.3px;
+                                            margin-top: 3px;
+                                        "
+                                    >
+                                        Done
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div
+                                    style="
+                                        background: linear-gradient(
+                                            135deg,
+                                            rgba(220, 53, 69, 0.08),
+                                            rgba(194, 24, 91, 0.08)
+                                        );
+                                        border-radius: 12px;
+                                        padding: 10px 6px;
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 1.3rem;
+                                            font-weight: 800;
+                                            color: #dc3545;
+                                            line-height: 1;
+                                        "
+                                    >
+                                        {{
+                                        visits|selectattr('status','equalto','cancelled')|list|length
+                                        }}
+                                    </div>
+                                    <div
+                                        style="
+                                            font-size: 0.65rem;
+                                            font-weight: 600;
+                                            color: #adb5bd;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.3px;
+                                            margin-top: 3px;
+                                        "
+                                    >
+                                        Cancelled
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="px-3 pb-4">
+                        <a
+                            href="/book_visit"
+                            class="btn btn-premium w-100 mb-2"
+                        >
+                            <i class="fas fa-calendar-plus"></i>
+                            Book New Visit
+                        </a>
+                        {% if user.is_admin %}
+                        <a
+                            href="/admin"
+                            class="btn btn-outline-secondary w-100"
+                        >
+                            <i class="fas fa-shield-alt"></i>
+                            Admin Panel
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Visits -->
+            <div class="col-lg-9 col-md-8 animate-fade-in-delay">
+                <!-- Section Header -->
+                <div
+                    class="d-flex align-items-center justify-content-between mb-4"
+                >
+                    <div>
+                        <h4 class="fw-800 mb-1" style="font-size: 1.2rem">
+                            <i
+                                class="fas fa-calendar-alt me-2"
+                                style="color: #667eea"
+                            ></i>
+                            My Booked Visits
+                        </h4>
+                        <p class="text-muted mb-0" style="font-size: 0.85rem">
+                            {{ visits|length }} visit{{ 's' if visits|length !=
+                            1 else '' }} found
+                        </p>
+                    </div>
+                    <a
+                        href="/book_visit"
+                        class="btn btn-outline-primary d-none d-md-inline-flex"
+                    >
+                        <i class="fas fa-plus"></i>
+                        New Visit
+                    </a>
+                </div>
+
+                {% if visits %} {% for visit in visits %}
+                <div
+                    class="visit-card animate-fade-in"
+                    style="animation-delay: {{ loop.index0 * 0.07 }}s;"
+                >
+                    <!-- Visit Card Header -->
+                    <div class="visit-card-header type-{{ visit.visit_type }}">
+                        <div class="d-flex align-items-center gap-2">
+                            <span style="font-size: 1.1rem">
+                                {% if visit.visit_type == 'company' %}🏢 {% elif
+                                visit.visit_type == 'office' %}🏛️ {% elif
+                                visit.visit_type == 'college' %}🎓 {% else
+                                %}📍{% endif %}
+                            </span>
+                            <h6>{{ visit.company_name }}</h6>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <!-- Status badge -->
+                            <span
+                                class="visit-status-badge status-{{ visit.status }}"
+                            >
+                                <i
+                                    class="fas fa-{% if visit.status == 'scheduled' %}clock{% elif visit.status == 'completed' %}check-circle{% else %}times-circle{% endif %}"
+                                ></i>
+                                {{ visit.status.title() }}
+                            </span>
+
+                            <!-- Edit / Delete buttons (not for completed) -->
+                            {% if visit.status != 'completed' %}
+                            <div class="action-btn-group">
+                                <a
+                                    href="/update_visit/{{ visit.sno }}"
+                                    class="btn btn-sm btn-outline-light"
+                                    title="Edit visit"
+                                >
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <a
+                                    href="/delete_visit/{{ visit.sno }}"
+                                    class="btn btn-sm"
+                                    style="
+                                        background: rgba(220, 53, 69, 0.25);
+                                        color: #fff;
+                                        border: 1px solid rgba(220, 53, 69, 0.4);
+                                        border-radius: 8px;
+                                    "
+                                    title="Delete visit"
+                                    onclick="
+                                        return confirm(
+                                            'Delete this visit? This cannot be undone.',
+                                        );
+                                    "
+                                >
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Visit Card Body -->
+                    <div class="visit-card-body">
+                        <div class="visit-info-grid">
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Date</div>
+                                    <div class="info-value">
+                                        {{ visit.visit_date.strftime('%B %d,
+                                        %Y') }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Time</div>
+                                    <div class="info-value">
+                                        {{ visit.visit_time.strftime('%I:%M %p')
+                                        }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Visitor</div>
+                                    <div class="info-value">
+                                        {{ visit.visitor_name }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Email</div>
+                                    <div class="info-value">
+                                        {{ visit.visitor_email }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% if visit.visitor_phone %}
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Phone</div>
+                                    <div class="info-value">
+                                        {{ visit.visitor_phone }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            <div class="visit-info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Purpose</div>
+                                    <div class="info-value">
+                                        {{ visit.purpose }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Section (completed visits only) -->
+                        {% if visit.status == 'completed' %} {% set feedback =
+                        visit.feedbacks[0] if visit.feedbacks else none %} {% if
+                        feedback %}
+                        <div
+                            class="mt-4 p-3"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    rgba(102, 126, 234, 0.06),
+                                    rgba(118, 75, 162, 0.04)
+                                );
+                                border-radius: 12px;
+                                border: 1px solid rgba(102, 126, 234, 0.12);
+                            "
+                        >
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i
+                                    class="fas fa-star"
+                                    style="color: #f59e0b"
+                                ></i>
+                                <span
+                                    style="
+                                        font-size: 0.8rem;
+                                        font-weight: 700;
+                                        text-transform: uppercase;
+                                        letter-spacing: 0.4px;
+                                        color: #667eea;
+                                    "
+                                    >Your Feedback</span
+                                >
+                            </div>
+                            <div
+                                class="d-flex align-items-center gap-3 flex-wrap"
+                            >
+                                <div
+                                    style="
+                                        font-size: 1.3rem;
+                                        letter-spacing: 2px;
+                                    "
+                                >
+                                    {% for star in range(feedback.rating) %}⭐{%
+                                    endfor %}
+                                </div>
+                                {% if feedback.comment %}
+                                <p
+                                    class="mb-0 text-muted"
+                                    style="
+                                        font-size: 0.875rem;
+                                        font-style: italic;
+                                    "
+                                >
+                                    "{{ feedback.comment }}"
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div
+                                class="mt-1"
+                                style="font-size: 0.75rem; color: #adb5bd"
+                            >
+                                Submitted on {{ feedback.created_at.strftime('%b
+                                %d, %Y') }}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div
+                            class="mt-4 d-flex align-items-center justify-content-between p-3"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    rgba(25, 135, 84, 0.06),
+                                    rgba(32, 201, 151, 0.04)
+                                );
+                                border-radius: 12px;
+                                border: 1px solid rgba(25, 135, 84, 0.12);
+                            "
+                        >
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 0.85rem;
+                                        font-weight: 600;
+                                        color: #198754;
+                                    "
+                                >
+                                    Visit completed — share your experience!
+                                </div>
+                                <div style="font-size: 0.78rem; color: #adb5bd">
+                                    Your feedback helps improve future visits.
+                                </div>
+                            </div>
+                            <a
+                                href="/feedback/{{ visit.sno }}"
+                                class="btn btn-success btn-sm ms-3"
+                                style="white-space: nowrap"
+                            >
+                                <i class="fas fa-star me-1"></i> Rate Visit
+                            </a>
+                        </div>
+                        {% endif %} {% endif %}
+                    </div>
+                </div>
+                {% endfor %} {% else %}
+                <!-- Empty state -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-calendar-times"></i>
+                            </div>
+                            <h5>No visits booked yet</h5>
+                            <p>
+                                Start by scheduling your first visit — it takes
+                                less than a minute.
+                            </p>
+                            <a href="/book_visit" class="btn btn-premium">
+                                <i class="fas fa-calendar-plus"></i>
+                                Book Your First Visit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
