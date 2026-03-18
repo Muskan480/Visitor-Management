@@ -507,4 +507,4 @@ def feedback(visit_id):
     return render_template('feedback.html', visit=visit)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
