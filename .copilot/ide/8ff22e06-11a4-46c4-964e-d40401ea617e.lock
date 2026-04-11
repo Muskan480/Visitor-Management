@@ -1,0 +1,14 @@
+{
+  "socketPath": "\\\\.\\pipe\\mcp-5a5e85cc-b5fe-411c-88e9-8d86add5b3f6.sock",
+  "scheme": "pipe",
+  "headers": {
+    "Authorization": "Nonce 6e481bc4-3769-451d-8905-e447cd08026b"
+  },
+  "pid": 8632,
+  "ideName": "Visual Studio Code",
+  "timestamp": 1773728666162,
+  "workspaceFolders": [
+    "c:\\Users\\this pc\\Desktop\\Flask_project_v1"
+  ],
+  "isTrusted": true
+}

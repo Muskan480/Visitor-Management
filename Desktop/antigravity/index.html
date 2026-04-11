@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus | Student Productivity</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+    <!-- Login View -->
+    <div id="login-view" class="view-container">
+        <div class="glass-panel login-panel">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>Focus</h1>
+            </div>
+            <p class="subtitle">Your personal student dashboard</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Student ID / Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <!-- Using a mock login for simplicity as per requirements -->
+                <button type="submit" class="btn-primary">Enter Workspace <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view-container hidden">
+        <div class="dashboard-layout">
+            
+            <header class="glass-panel header-panel">
+                <div class="header-content">
+                    <div>
+                        <h2>Welcome back, <span id="user-display-name">Student</span></h2>
+                        <p class="date-display" id="date-display">Monday, Oct 12</p>
+                    </div>
+                    <button id="logout-btn" class="btn-icon" title="Logout"><i class="fa-solid fa-sign-out-alt"></i></button>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>Daily Progress</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="task-section glass-panel">
+                    <div class="section-header">
+                        <h3>Your Tasks</h3>
+                    </div>
+
+                    <form id="add-task-form" class="add-task-form">
+                        <input type="text" id="new-task-input" placeholder="What do you need to study today?" required>
+                        <button type="submit" class="btn-primary btn-add"><i class="fa-solid fa-plus"></i> Add</button>
+                    </form>
+
+                    <div class="task-list-container">
+                        <ul id="task-list" class="task-list">
+                            <!-- Tasks will be injected here via JS -->
+                        </ul>
+                        <div id="empty-state" class="empty-state hidden">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <p>You have no tasks pending.</p>
+                            <span>Time to relax or add a new goal!</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
