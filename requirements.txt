@@ -3,3 +3,4 @@ Flask-Mail
 Flask-SQLAlchemy
 Werkzeug
 gunicorn
+psycopg2-binary

@@ -22,7 +22,13 @@ mail = Mail(app)
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'visitor.db')
+# ✅ NEW DATABASE CONFIG FOR VERCEL & NEON (Cloud DB setup)
+db_url = os.environ.get("DATABASE_URL", 'sqlite:///' + os.path.join(basedir, 'visitor.db'))
+# SQLAlchemy 1.4+ fix for postgres urls
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
