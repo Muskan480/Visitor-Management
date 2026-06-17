@@ -15,8 +15,8 @@ app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USERNAME'] = 'muskanydv480@gmail.com'
 
-# ✅ FIX (IMPORTANT SECURITY)
-app.config['MAIL_PASSWORD'] = 'os.environ.get("MAIL_PASSWORD", "YOUR_APP_PASSWORD_HERE")'
+# ✅ FIX (IMPORTANT SECURITY): Removed the quotes around os.environ.get
+app.config['MAIL_PASSWORD'] = os.environ.get("MAIL_PASSWORD", "YOUR_APP_PASSWORD_HERE")
 
 mail = Mail(app)
 
